@@ -11,15 +11,19 @@ p{color:#666}
 .calc{background:#f7f9fc;padding:20px;border-radius:14px;text-align:left;margin:22px 0}
 .row{display:flex;justify-content:space-between;font-weight:bold;margin-top:18px}
 .blue{color:#4666d6}
-input{width:100%}
+input,select{width:100%;padding:14px;margin:8px 0 16px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-size:16px}
+input[type=range]{padding:0;border:none}
 .small{display:flex;justify-content:space-between;color:#777;font-size:14px}
 .pay{background:white;border:1px solid #ddd;border-radius:12px;padding:18px;display:flex;justify-content:space-between;align-items:center;margin-top:20px}
 .pay b{color:#4666d6;font-size:28px}
-.btn{display:block;background:linear-gradient(90deg,#4666d6,#9b4dca);color:white;padding:17px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:18px}
+.btn{display:block;width:100%;background:linear-gradient(90deg,#4666d6,#9b4dca);color:white;padding:17px;border:none;border-radius:10px;font-weight:bold;font-size:18px}
+label{font-weight:bold;text-align:left;display:block}
+#form{display:none;text-align:left}
 </style>
 </head>
 <body>
 <div class="box">
+<div id="home">
 <h1>Get Your Loan Approved Fast</h1>
 <p>Quick approval • Competitive rates • Flexible terms</p>
 <div class="calc">
@@ -31,10 +35,33 @@ input{width:100%}
 <input type="range" id="t" min="1" max="60" value="12" oninput="calc()">
 <div class="small"><span>1 month</span><span>60 months</span></div>
 <div class="pay"><span>Monthly Payment</span><b id="pay">KSh 4,500</b></div>
-<p style="font-size:12px">Estimate only. Final rate depends on lender.</p>
+<p style="font-size:12px">Estimate only. Approval is not guaranteed.</p>
 </div>
-<a class="btn" href="#">APPLY NOW</a>
+<button class="btn" onclick="showForm()">APPLY NOW</button>
 <p>⚡ <b style="color:black">Fast Approval</b> Within 24 hours</p>
+</div>
+
+<div id="form">
+<h1 style="text-align:center">Loan Application</h1>
+<p style="text-align:center" id="chosen"></p>
+<label>Full Name</label>
+<input id="name" placeholder="Enter full name">
+<label>Phone Number</label>
+<input id="phone" placeholder="07xxxxxxxx">
+<label>County</label>
+<input id="county" placeholder="Example: Kericho">
+<label>Employment</label>
+<select id="job">
+<option>Employed</option>
+<option>Self Employed</option>
+<option>Business</option>
+<option>Farmer</option>
+<option>Student</option>
+<option>Other</option>
+</select>
+<button class="btn" onclick="sendApp()">SUBMIT APPLICATION</button>
+<p style="font-size:13px;text-align:center">Never share your M-PESA PIN or OTP.</p>
+</div>
 </div>
 <script>
 function calc(){
@@ -43,6 +70,16 @@ let t=+document.getElementById('t').value;
 document.getElementById('amt').innerText='KSh '+a.toLocaleString();
 document.getElementById('term').innerText=t+' months';
 document.getElementById('pay').innerText='KSh '+Math.round(a*1.08/t).toLocaleString();
+}
+function showForm(){
+document.getElementById('home').style.display='none';
+document.getElementById('form').style.display='block';
+document.getElementById('chosen').innerText='Amount: '+document.getElementById('amt').innerText+' for '+document.getElementById('term').innerText;
+window.scrollTo(0,0);
+}
+function sendApp(){
+let msg='Loan Application%0AName: '+document.getElementById('name').value+'%0APhone: '+document.getElementById('phone').value+'%0ACounty: '+document.getElementById('county').value+'%0AEmployment: '+document.getElementById('job').value+'%0AAmount: '+document.getElementById('amt').innerText+'%0ATerm: '+document.getElementById('term').innerText;
+window.open('https://wa.me/254796444269?text='+msg);
 }
 calc();
 </script>
