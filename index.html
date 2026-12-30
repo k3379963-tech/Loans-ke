@@ -1,25 +1,50 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loans Kenya</title>
 <style>
-body{font-family:Arial;padding:20px;background:#f4f6f8;text-align:center}
-h1{color:#0a7a42}
-.btn{background:green;color:white;padding:14px 28px;border:none;border-radius:8px;font-size:18px;text-decoration:none;display:inline-block}
-.card{background:white;padding:18px;margin:14px auto;max-width:400px;border-radius:12px;box-shadow:0 2px 8px #ccc;text-align:left}
-.card a{background:#0a7a42;color:white;padding:10px 20px;border-radius:8px;text-decoration:none;float:right}
+body{font-family:Arial;background:#e9e9e9;margin:0;padding:18px}
+.box{background:white;max-width:480px;margin:auto;padding:28px 20px;border-radius:16px;text-align:center}
+h1{font-size:32px;margin:5px}
+p{color:#666}
+.calc{background:#f7f9fc;padding:20px;border-radius:14px;text-align:left;margin:22px 0}
+.row{display:flex;justify-content:space-between;font-weight:bold;margin-top:18px}
+.blue{color:#4666d6}
+input{width:100%}
+.small{display:flex;justify-content:space-between;color:#777;font-size:14px}
+.pay{background:white;border:1px solid #ddd;border-radius:12px;padding:18px;display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.pay b{color:#4666d6;font-size:28px}
+.btn{display:block;background:linear-gradient(90deg,#4666d6,#9b4dca);color:white;padding:17px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:18px}
 </style>
 </head>
 <body>
-<h1>Loans Kenya</h1>
-<p>Compare licensed loan apps in Kenya.</p>
-<a class="btn" href="#loans">Apply Now</a>
-<h2 id="loans">Get Loans Here</h2>
-<div class="card"><b>Tala</b><br>Up to KSh 50,000<a href="https://play.google.com/store/search?q=Tala+loan+Kenya&c=apps">Apply</a></div>
-<div class="card"><b>Branch</b><br>Up to KSh 70,000<a href="https://play.google.com/store/search?q=Branch+loan+Kenya&c=apps">Apply</a></div>
-<div class="card"><b>Zenka</b><br>Up to KSh 30,000<a href="https://play.google.com/store/search?q=Zenka+loan&c=apps">Apply</a></div>
-<div class="card"><b>M-Shwari</b><br>Via M-PESA app<a href="https://play.google.com/store/search?q=M-PESA&c=apps">Apply</a></div>
-<p>Only borrow what you can repay.</p>
+<div class="box">
+<h1>Get Your Loan Approved Fast</h1>
+<p>Quick approval • Competitive rates • Flexible terms</p>
+<div class="calc">
+<h3>Loan Calculator</h3>
+<div class="row"><span>Loan Amount</span><span class="blue" id="amt">KSh 50,000</span></div>
+<input type="range" id="a" min="1000" max="500000" step="1000" value="50000" oninput="calc()">
+<div class="small"><span>KSh 1,000</span><span>KSh 500,000</span></div>
+<div class="row"><span>Loan Term</span><span class="blue" id="term">12 months</span></div>
+<input type="range" id="t" min="1" max="60" value="12" oninput="calc()">
+<div class="small"><span>1 month</span><span>60 months</span></div>
+<div class="pay"><span>Monthly Payment</span><b id="pay">KSh 4,500</b></div>
+<p style="font-size:12px">Estimate only. Final rate depends on lender.</p>
+</div>
+<a class="btn" href="#">APPLY NOW</a>
+<p>⚡ <b style="color:black">Fast Approval</b> Within 24 hours</p>
+</div>
+<script>
+function calc(){
+let a=+document.getElementById('a').value;
+let t=+document.getElementById('t').value;
+document.getElementById('amt').innerText='KSh '+a.toLocaleString();
+document.getElementById('term').innerText=t+' months';
+document.getElementById('pay').innerText='KSh '+Math.round(a*1.08/t).toLocaleString();
+}
+calc();
+</script>
 </body>
 </html>
